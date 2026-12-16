@@ -9,7 +9,10 @@
 	},
 	// Serve the site on the apex domain (the roadless.dev zone is in this account).
 	"routes": [{ "pattern": "roadless.dev", "custom_domain": true }],
-	"workers_dev": true,
-	"preview_urls": true,
+	// The site is private behind Cloudflare Access on roadless.dev and www.roadless.dev.
+	// Keep the public *.workers.dev and preview URLs off, or they would bypass Access.
+	// Turn them back on when the blog goes public.
+	"workers_dev": false,
+	"preview_urls": false,
 	"observability": { "enabled": true }
 }
