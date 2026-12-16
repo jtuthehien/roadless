@@ -13,7 +13,7 @@ const posts = await getPosts();
 	</div>
 
 	<section class="intro">
-		<h1>Notes from the road less traveled.</h1>
+		<h1 class="display">Notes from the road less traveled.</h1>
 		<p>
 			I'm Jay. I build things from scratch: a digital bank's core, its card and payment systems,
 			and the teams that run them. This is where I write about the parts that don't fit in a
@@ -32,19 +32,21 @@ const posts = await getPosts();
 
 <style>
 	.terrain {
-		--contour-height: clamp(140px, 22vw, 230px);
-		margin-bottom: -4.5rem;
+		--contour-height: clamp(150px, 24vw, 250px);
+		position: absolute;
+		inset: 0 0 auto;
 		pointer-events: none;
+		/* The lamp: a low sunrise glowing through the contours. */
+		background: radial-gradient(ellipse 55% 70% at 84% 0%, var(--glow), transparent 70%);
 	}
 	.intro {
-		margin: 4.5rem 0 3.5rem;
+		position: relative;
+		margin: clamp(5rem, 11vw, 8rem) 0 3.5rem;
 	}
 	h1 {
 		margin: 0 0 1rem;
-		font-size: clamp(2rem, 1.4rem + 2.6vw, 2.75rem);
-		font-weight: 600;
-		line-height: 1.12;
-		letter-spacing: -0.015em;
+		font-size: clamp(2.6rem, 1.6rem + 4.2vw, 4rem);
+		line-height: 1.05;
 		text-wrap: balance;
 	}
 	.intro p {

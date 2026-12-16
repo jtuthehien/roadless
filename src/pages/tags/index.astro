@@ -6,7 +6,7 @@ const tags = await getTags();
 ---
 
 <Base title="Tags" description="Posts on Roadless, grouped by topic.">
-	<h1>Tags</h1>
+	<h1 class="display">Tags</h1>
 	{
 		tags.size > 0 ? (
 			<ul>
@@ -26,8 +26,7 @@ const tags = await getTags();
 <style>
 	h1 {
 		margin: 4rem 0 2rem;
-		font-size: 2.25rem;
-		font-weight: 600;
+		font-size: 2.75rem;
 		line-height: 1.15;
 	}
 	ul {

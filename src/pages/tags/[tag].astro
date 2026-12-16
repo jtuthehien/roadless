@@ -21,7 +21,7 @@ const { tag, posts } = Astro.props;
 
 <Base title={`Posts tagged ${tag}`} description={`Everything on Roadless filed under ${tag}.`}>
 	<p class="back"><a href="/tags/">All tags</a></p>
-	<h1>{tag}</h1>
+	<h1 class="display">{tag}</h1>
 	<PostList posts={posts} />
 </Base>
 
@@ -32,8 +32,7 @@ const { tag, posts } = Astro.props;
 	}
 	h1 {
 		margin: 0.5rem 0 2rem;
-		font-size: 2.25rem;
-		font-weight: 600;
+		font-size: 2.75rem;
 		line-height: 1.15;
 	}
 </style>

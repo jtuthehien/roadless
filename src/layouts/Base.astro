@@ -13,11 +13,13 @@ type Props = import('astro/types').ComponentProps<typeof BaseHead>;
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>
-		<slot name="above-header" />
-		<Header />
-		<main id="main" class="wrap">
-			<slot />
-		</main>
+		<div class="sheet">
+			<slot name="above-header" />
+			<Header />
+			<main id="main" class="wrap">
+				<slot />
+			</main>
+		</div>
 		<Footer />
 	</body>
 </html>

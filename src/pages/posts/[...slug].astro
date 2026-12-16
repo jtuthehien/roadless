@@ -32,7 +32,7 @@ const { Content } = await render(post);
 >
 	<article>
 		<header class="post-header">
-			<h1>{title}</h1>
+			<h1 class="display">{title}</h1>
 			<p class="meta">
 				<time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
 				<span aria-hidden="true">/</span>
@@ -97,10 +97,8 @@ const { Content } = await render(post);
 	}
 	h1 {
 		margin: 0 0 0.75rem;
-		font-size: clamp(2rem, 1.5rem + 2.2vw, 2.6rem);
-		font-weight: 600;
-		line-height: 1.15;
-		letter-spacing: -0.015em;
+		font-size: clamp(2.4rem, 1.6rem + 3.2vw, 3.4rem);
+		line-height: 1.08;
 		text-wrap: balance;
 	}
 	.meta {
@@ -110,7 +108,6 @@ const { Content } = await render(post);
 		margin: 0;
 		font-size: 0.9375rem;
 		color: var(--faint);
-		font-variant-numeric: lining-nums;
 	}
 	.tags {
 		margin: 3rem 0 0;
@@ -122,14 +119,18 @@ const { Content } = await render(post);
 		grid-template-columns: 1fr 1fr;
 		gap: 1.5rem;
 		margin-top: 3.5rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--rule);
 	}
 	.pager a {
 		display: flex;
 		flex-direction: column;
 		gap: 0.2rem;
+		padding: 0.9rem 1rem;
+		border-radius: 12px;
+		background: var(--sunken);
 		text-decoration: none;
+	}
+	.pager a:hover {
+		background: color-mix(in srgb, var(--sunken) 80%, var(--line));
 	}
 	.pager .next {
 		text-align: right;
@@ -140,10 +141,8 @@ const { Content } = await render(post);
 	}
 	.t {
 		color: var(--ink);
-		font-weight: 600;
-		line-height: 1.35;
-	}
-	.pager a:hover .t {
-		color: var(--accent);
+		font-family: var(--display);
+		font-size: 1.2rem;
+		line-height: 1.3;
 	}
 </style>
