@@ -17,7 +17,7 @@ Source for [roadless.dev](https://roadless.dev), a personal blog built with [Ast
    ---
    ```
 
-3. Preview with `npm run dev` (drafts are visible there), then push to `main`. Cloudflare builds and deploys automatically.
+3. Preview with `npm run dev` (drafts are visible there), then push to `main`. GitHub Actions checks, builds and deploys it.
 
 Need images? Make the post a folder (`src/content/posts/my-post/index.md`) and put images beside it: `![Diagram](./diagram.png)`. `src/content/posts/writing-guide.mdx` is a draft cheat sheet of every supported format.
 
@@ -25,7 +25,7 @@ Need images? Make the post a folder (`src/content/posts/my-post/index.md`) and p
 
 | Command           | What it does                                              |
 | ----------------- | --------------------------------------------------------- |
-| `npm install`     | Install dependencies (Node 22.12 or later)                |
+| `npm install`     | Install dependencies (Node 24 or later)                   |
 | `npm run dev`     | `cf dev`: local server at http://localhost:4321, drafts shown |
 | `npm run build`   | `cf build`: build the site into `dist/` and package it in `.cloudflare/output/` |
 | `npm run preview` | Serve the last build from `dist/`                         |
@@ -49,10 +49,24 @@ public/_headers        edge cache and security headers
 
 ## Deployment
 
-Cloudflare Workers Builds is connected to this repo. Every push to `main` runs `npx cf build` and then `npx cf deploy --prebuilt`.
+GitHub Actions (`.github/workflows/deploy.yml`) builds and deploys the site with the `cf` CLI:
+
+- **Pull requests:** `npm run check`, `cf build` and `cf deploy --prebuilt --dry-run`. A broken post or template fails here, before it reaches the site.
+- **Pushes to `main`:** the same checks, then `cf deploy --prebuilt` to roadless.dev.
+
+Deploying needs two repository secrets (Settings > Secrets and variables > Actions):
+
+| Secret                  | Value                                                                 |
+| ----------------------- | --------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`  | A token from the "Edit Cloudflare Workers" template, limited to this account and the `roadless.dev` zone |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account ID                                             |
+
+Without them the workflow still runs the checks and skips the deploy with a warning.
 
 The site is plain HTML in `dist/` served as [Workers static assets](https://developers.cloudflare.com/workers/static-assets/) from Cloudflare's edge, with no server code. Fingerprinted files in `/_astro/` are cached for a year (`public/_headers`).
 
 It is currently private: a Cloudflare Access app allows only the owner's email on `roadless.dev` and `www.roadless.dev`, and `workersDev` / `previewUrls` are off in `cloudflare.config.ts` so there is no public back door. To go public, delete the Access app (Zero Trust > Access > Applications > Roadless).
 
 Large media (video, big image sets) should go in an R2 bucket on a subdomain such as `media.roadless.dev` rather than in the repo; static assets are capped at 25 MiB per file.
+
+Planned work is in [TODO.md](TODO.md).
