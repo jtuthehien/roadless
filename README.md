@@ -1,6 +1,6 @@
 # Roadless
 
-Source for [roadless.dev](https://roadless.dev), a personal blog built with [Astro](https://astro.build) and served as a static site on Cloudflare Workers.
+Source for [roadless.dev](https://roadless.dev), a personal blog built with [Astro](https://astro.build) and served as a static site on Cloudflare Workers, managed with the [`cf` CLI](https://developers.cloudflare.com/cf/).
 
 ## Write a post
 
@@ -26,11 +26,11 @@ Need images? Make the post a folder (`src/content/posts/my-post/index.md`) and p
 | Command           | What it does                                              |
 | ----------------- | --------------------------------------------------------- |
 | `npm install`     | Install dependencies (Node 22.12 or later)                |
-| `npm run dev`     | Local dev server at http://localhost:4321, drafts shown   |
-| `npm run build`   | Build the static site into `dist/`                        |
-| `npm run preview` | Build, then serve `dist/` with Wrangler as Cloudflare will |
+| `npm run dev`     | `cf dev`: local server at http://localhost:4321, drafts shown |
+| `npm run build`   | `cf build`: build the site into `dist/` and package it in `.cloudflare/output/` |
+| `npm run preview` | Serve the last build from `dist/`                         |
 | `npm run check`   | Type-check pages and post frontmatter                     |
-| `npm run deploy`  | Build and deploy from your machine (normally not needed)  |
+| `npm run deploy`  | `cf deploy`: build and deploy from your machine (needs `cf auth login`; normally not needed) |
 
 ## Where things live
 
@@ -43,9 +43,16 @@ src/
   components/          header, footer, post list, contour map
   styles/global.css    colours, type and prose styles (light + dark)
 public/                favicon, share image (og.png), static files
-wrangler.jsonc         Cloudflare config: static assets + roadless.dev custom domain
+cloudflare.config.ts   Cloudflare config: Worker name, roadless.dev domain, 404 page
+public/_headers        edge cache and security headers
 ```
 
 ## Deployment
 
-Cloudflare Workers Builds is connected to this repo. Every push to `main` runs `npm run build` and `npx wrangler deploy`; pull requests get preview URLs. The site is plain HTML in `dist/` served as [Workers static assets](https://developers.cloudflare.com/workers/static-assets/), with no server code.
+Cloudflare Workers Builds is connected to this repo. Every push to `main` runs `npx cf build` and then `npx cf deploy --prebuilt`.
+
+The site is plain HTML in `dist/` served as [Workers static assets](https://developers.cloudflare.com/workers/static-assets/) from Cloudflare's edge, with no server code. Fingerprinted files in `/_astro/` are cached for a year (`public/_headers`).
+
+It is currently private: a Cloudflare Access app allows only the owner's email on `roadless.dev` and `www.roadless.dev`, and `workersDev` / `previewUrls` are off in `cloudflare.config.ts` so there is no public back door. To go public, delete the Access app (Zero Trust > Access > Applications > Roadless).
+
+Large media (video, big image sets) should go in an R2 bucket on a subdomain such as `media.roadless.dev` rather than in the repo; static assets are capped at 25 MiB per file.
