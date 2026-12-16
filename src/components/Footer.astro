@@ -1,0 +1,53 @@
+---
+import { SITE, SOCIAL } from '../consts';
+const year = new Date().getFullYear();
+---
+
+<footer class="wrap">
+	<div class="site-footer">
+	<p>© {year} {SITE.author}. Written in Ho Chi Minh City.</p>
+	<ul>
+		{
+			SOCIAL.map((link) => (
+				<li>
+					<a href={link.href} rel="me noopener">
+						{link.label}
+					</a>
+				</li>
+			))
+		}
+		<li><a href="/rss.xml">RSS</a></li>
+	</ul>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.5rem 1.5rem;
+		margin-top: 6rem;
+		padding-block: 1.5rem 2.5rem;
+		border-top: 1px solid var(--rule);
+		font-size: 0.9375rem;
+		color: var(--faint);
+	}
+	p {
+		margin: 0;
+	}
+	ul {
+		display: flex;
+		gap: 1.1rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	a {
+		color: var(--muted);
+		text-decoration: none;
+	}
+	a:hover {
+		color: var(--ink);
+	}
+</style>

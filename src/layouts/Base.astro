@@ -1,0 +1,23 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+type Props = import('astro/types').ComponentProps<typeof BaseHead>;
+---
+
+<html lang="en">
+	<head>
+		<BaseHead {...Astro.props} />
+		<slot name="head" />
+	</head>
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+		<slot name="above-header" />
+		<Header />
+		<main id="main" class="wrap">
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

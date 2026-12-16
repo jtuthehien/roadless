@@ -1,0 +1,71 @@
+---
+title: Writing guide (draft, never published)
+description: A reference post showing every formatting feature the theme supports.
+pubDate: 2026-12-15
+tags: [meta]
+draft: true
+---
+
+This post is marked `draft: true`, so it only appears when you run `npm run dev`. Keep it as a cheat sheet, or delete it.
+
+## Headings
+
+Use `##` for sections and `###` for subsections. The post title is the only `#`.
+
+### A subsection
+
+Body text is Source Serif at 19px, set to roughly 65 characters a line.
+
+## Emphasis and links
+
+You can write *italic*, **bold**, `inline code`, and [links](https://roadless.dev). Footnotes work too.[^1]
+
+> Block quotes are set in italic with a green rule on the left.
+
+## Lists
+
+- An unordered list
+- With a second item
+  - And a nested one
+
+1. An ordered list
+2. Second step
+
+## Code
+
+```go
+// Code blocks are highlighted at build time; no JavaScript is shipped.
+func Authorize(ctx context.Context, txn Transaction) (Decision, error) {
+	if txn.Amount.GreaterThan(limits.Daily(txn.CardID)) {
+		return Decline(ReasonLimitExceeded), nil
+	}
+	return Approve(), nil
+}
+```
+
+## Tables
+
+| Component        | Built or bought | Year |
+| ---------------- | --------------- | ---- |
+| Core banking     | Built           | 2021 |
+| Card processing  | Built           | 2022 |
+
+## Images
+
+Put images next to the post (e.g. `src/content/posts/my-post/diagram.png` with the post at `src/content/posts/my-post/index.md`) and reference them as `![alt text](./diagram.png)`. Astro optimizes them at build time.
+
+## Frontmatter
+
+```yaml
+---
+title: My post
+description: One sentence for the post list, search results and link previews.
+pubDate: 2026-12-20
+updatedDate: 2027-01-05   # optional
+tags: [architecture, payments]
+draft: false              # true = only visible in `npm run dev`
+cover: ./cover.png        # optional, used for social link previews
+---
+```
+
+[^1]: Like this one.

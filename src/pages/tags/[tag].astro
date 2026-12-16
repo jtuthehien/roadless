@@ -1,0 +1,39 @@
+---
+import PostList from '../../components/PostList.astro';
+import Base from '../../layouts/Base.astro';
+import { type Post, getTags, tagSlug } from '../../lib/posts';
+
+export async function getStaticPaths() {
+	const tags = await getTags();
+	return [...tags].map(([tag, posts]) => ({
+		params: { tag: tagSlug(tag) },
+		props: { tag, posts },
+	}));
+}
+
+interface Props {
+	tag: string;
+	posts: Post[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<Base title={`Posts tagged ${tag}`} description={`Everything on Roadless filed under ${tag}.`}>
+	<p class="back"><a href="/tags/">All tags</a></p>
+	<h1>{tag}</h1>
+	<PostList posts={posts} />
+</Base>
+
+<style>
+	.back {
+		margin: 3.5rem 0 0;
+		font-size: 0.9375rem;
+	}
+	h1 {
+		margin: 0.5rem 0 2rem;
+		font-size: 2.25rem;
+		font-weight: 600;
+		line-height: 1.15;
+	}
+</style>

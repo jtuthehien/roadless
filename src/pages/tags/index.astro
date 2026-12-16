@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getTags, tagSlug } from '../../lib/posts';
+
+const tags = await getTags();
+---
+
+<Base title="Tags" description="Posts on Roadless, grouped by topic.">
+	<h1>Tags</h1>
+	{
+		tags.size > 0 ? (
+			<ul>
+				{[...tags].map(([tag, posts]) => (
+					<li>
+						<a href={`/tags/${tagSlug(tag)}/`}>{tag}</a>
+						<span class="count">{posts.length}</span>
+					</li>
+				))}
+			</ul>
+		) : (
+			<p class="empty">No tags yet. Add `tags` to a post's frontmatter and they'll show up here.</p>
+		)
+	}
+</Base>
+
+<style>
+	h1 {
+		margin: 4rem 0 2rem;
+		font-size: 2.25rem;
+		font-weight: 600;
+		line-height: 1.15;
+	}
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem 1.6rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.count {
+		margin-left: 0.35rem;
+		font-size: 0.875rem;
+		color: var(--faint);
+		font-variant-numeric: lining-nums;
+	}
+	.empty {
+		color: var(--muted);
+	}
+</style>

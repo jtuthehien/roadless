@@ -1,0 +1,112 @@
+---
+import { type Post, formatDate } from '../lib/posts';
+
+interface Props {
+	posts: Post[];
+	groupByYear?: boolean;
+}
+
+const { posts, groupByYear = true } = Astro.props;
+
+const groups = new Map<string, Post[]>();
+for (const post of posts) {
+	const key = groupByYear ? String(post.data.pubDate.getFullYear()) : '';
+	groups.set(key, [...(groups.get(key) ?? []), post]);
+}
+---
+
+{
+	[...groups].map(([year, items]) => (
+		<section class="year" aria-label={year || undefined}>
+			{year && <h2 class="year-label">{year}</h2>}
+			<ul>
+				{items.map((post) => (
+					<li>
+						<a href={`/posts/${post.id}/`}>
+							<span class="title">
+								{post.data.title}
+								{post.data.draft && <span class="draft">draft</span>}
+							</span>
+							<span class="desc">{post.data.description}</span>
+						</a>
+						<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+					</li>
+				))}
+			</ul>
+		</section>
+	))
+}
+
+<style>
+	.year + .year {
+		margin-top: 2.75rem;
+	}
+	.year-label {
+		margin: 0 0 0.75rem;
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--faint);
+		font-variant-numeric: lining-nums;
+	}
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	li {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: baseline;
+		gap: 0.25rem 1.5rem;
+		padding-block: 0.9rem;
+		border-top: 1px solid var(--rule);
+	}
+	li:last-child {
+		border-bottom: 1px solid var(--rule);
+	}
+	a {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		text-decoration: none;
+		color: var(--ink);
+	}
+	.title {
+		font-size: 1.1875rem;
+		font-weight: 600;
+		line-height: 1.35;
+		text-wrap: balance;
+	}
+	a:hover .title {
+		color: var(--accent);
+	}
+	.desc {
+		font-size: 1rem;
+		line-height: 1.5;
+		color: var(--muted);
+	}
+	time {
+		font-size: 0.9375rem;
+		color: var(--faint);
+		white-space: nowrap;
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.draft {
+		margin-left: 0.5rem;
+		padding: 0.05rem 0.4rem;
+		border: 1px solid var(--rule);
+		border-radius: 3px;
+		font-size: 0.75rem;
+		font-weight: 400;
+		color: var(--faint);
+		vertical-align: 0.15em;
+	}
+	@media (max-width: 34rem) {
+		li {
+			grid-template-columns: 1fr;
+		}
+		time {
+			order: -1;
+		}
+	}
+</style>

@@ -1,0 +1,15 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "roadless",
+	"compatibility_date": "2026-12-16",
+	// Static site only: no Worker code, Cloudflare serves the files in ./dist.
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	},
+	// Serve the site on the apex domain (the roadless.dev zone is in this account).
+	"routes": [{ "pattern": "roadless.dev", "custom_domain": true }],
+	"workers_dev": true,
+	"preview_urls": true,
+	"observability": { "enabled": true }
+}
